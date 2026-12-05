@@ -1,7 +1,7 @@
 # CSC173 Deep Computer Vision Project Proposal
 
-**Student:** Kim Gabriel Nasayao, [Student ID]  
-**Date:** [Submission Date]
+**Student:** Kim Gabriel Nasayao, 2023-0002  
+**Date:** December 5, 2026
 
 ## 1. Project Title
 
