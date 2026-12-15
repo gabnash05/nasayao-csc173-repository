@@ -8,7 +8,7 @@ Kim Gabriel Nasayao · 2023-0002 · December 2026
 
 [Download trained weights](https://github.com/gabnash05/nasayao-csc173-repository/releases/download/watts-v4/watts-v4-weights.zip) · [Download matching source](https://github.com/gabnash05/nasayao-csc173-repository/releases/download/watts-v4/watts-source.zip) · [Verify downloads](https://github.com/gabnash05/nasayao-csc173-repository/releases/download/watts-v4/SHA256SUMS.txt) · [Project repository](https://github.com/gabnash05/watts-the-meter)
 
-[Application source](watts-the-meter/README.md) · [Training notebooks](watts-the-meter/notebooks/README.md) · [Model comparison](watts-the-meter/src/validation/review-comparison.ipynb) · [Computer vision defense guide](watts-the-meter/docs/defense.md)
+[Application source](watts-the-meter/README.md) · [Training notebooks](watts-the-meter/src/README.md) · [Model comparison](watts-the-meter/src/validation/review-comparison.ipynb)
 
 ## Abstract
 
