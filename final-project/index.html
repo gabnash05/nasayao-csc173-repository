@@ -36,12 +36,15 @@ pre{background:#eff5f4;border-left:4px solid #126258;padding:1rem;font-size:.92r
 code{font-family:Consolas,monospace}
 @media(max-width:650px){body{font-size:16px}main{margin:2rem auto}ul{columns:1}table{min-width:560px}}
 @media print{body{font-size:10pt}main{margin:0;width:100%}h2,h3{break-after:avoid}img,table{break-inside:avoid}pre{white-space:pre-wrap;overflow-wrap:anywhere}}
+.demo-video{display:block;width:min(100%,800px);aspect-ratio:16/9;border:0;border-radius:4px;background:#163f40}
 </style></head><body><main>
 <h1 id="watts-the-meter-reading-electricity-and-water-meters-from-smartphone-photographs">Watt’s the Meter? Reading Electricity and Water Meters from Smartphone Photographs</h1>
 <p><strong>CSC173 Intelligent Systems Final Project</strong></p>
 <p>Mindanao State University – Iligan Institute of Technology</p>
 <p>Kim Gabriel Nasayao · 2023-0002 · December 2026</p>
-<p><a href="https://github.com/gabnash05/nasayao-csc173-repository/releases/download/watts-v4/watts-v4-weights.zip">Download trained weights</a> · <a href="https://github.com/gabnash05/nasayao-csc173-repository/releases/download/watts-v4/watts-source.zip">Download matching source</a> · <a href="https://github.com/gabnash05/nasayao-csc173-repository/releases/download/watts-v4/SHA256SUMS.txt">Verify downloads</a> · <a href="https://github.com/gabnash05/watts-the-meter">Project repository</a></p>
+<p><a href="https://youtu.be/-qBJC8Y9eIY">Presentation</a> · <a href="https://drive.google.com/file/d/1h_2l14wyUIWYjv5zQ6mQe8RD_snCRgWE/view?usp=sharing">Slides</a> · <a href="#demonstration">Project demo</a></p>
+<p><a href="https://github.com/gabnash05/nasayao-csc173-repository/releases/download/watts-v4/watts-v4-weights.zip">Download trained weights</a> · <a href="https://github.com/gabnash05/nasayao-csc173-repository/releases/download/watts-v4/watts-source.zip">Download v4 release bundle</a> · <a href="https://github.com/gabnash05/nasayao-csc173-repository/releases/download/watts-v4/SHA256SUMS.txt">Verify downloads</a> · <a href="https://github.com/gabnash05/watts-the-meter">Project repository</a></p>
+<p><a href="https://github.com/gabnash05/nasayao-csc173-repository/blob/main/final-project/watts-the-meter/README.md">Current application source</a> · <a href="https://github.com/gabnash05/nasayao-csc173-repository/blob/main/final-project/watts-the-meter/src/README.md">Training notebook guide</a> · <a href="https://github.com/gabnash05/nasayao-csc173-repository/blob/main/final-project/watts-the-meter/src/validation/review-comparison.ipynb">Model comparison notebook</a></p>
 <h2 id="abstract">Abstract</h2>
 <p>A utility meter photograph often contains several numbers, including a serial number, a model identifier, and the cumulative reading. A reliable reading aid must identify the correct display and preserve every digit, including leading zeros. This project developed a two-stage system for electricity and water meters. A YOLO11n detector locates the register, and a PARSeq-Tiny recognizer transcribes a crop taken from the original photograph. The project consolidated 48,117 photographs with register annotations and 10,589 readings with digit transcriptions. On 3,568 validation photographs, the shared detector achieved 99.49% mean average precision at an intersection-over-union threshold of 0.50. The highest-scoring detection covered at least 95% of the annotated register in 91.03% of photographs. On 887 labeled validation crops, fine-tuning increased exact recognition from 42.95% to 94.14%. These experiments evaluate localization and transcription separately. The application displays the source crop beside the predicted reading so that users can inspect the digits and decimal position before saving a value. Establishing accuracy from an original photograph through the final reading requires a larger evaluation with linked transcriptions and distinct physical meters.</p>
 <h2 id="table-of-contents">Table of contents</h2>
@@ -71,42 +74,40 @@ code{font-family:Consolas,monospace}
 <p>Bautista and Atienza introduced PARSeq, a scene-text recognizer that learns from different character prediction orders [2]. This project uses its compact variant to predict a sequence of digits. Zhao et al. provide separate water-meter images for region detection and character recognition under conditions including glare and obstruction [3]. The separation of those annotations determines which performance claims the data support.</p>
 <h2 id="methodology">Methodology</h2>
 <h3 id="data-preparation">Data preparation</h3>
-<p>The initial electricity workflow used YUVA-EB [5], SIPL, and EMR photographs. A water-meter benchmark then used the Dryad word-wheel dataset to evaluate localization and transcription independently. The consolidated workflow added Russian water-meter photographs for detection and trained a shared detector for both utilities. Only records with a verified visible digit string qualified for reader training. A numeric consumption value alone can omit leading zeros.</p>
+<p>The dataset used for this project was built by mergind several datasets. The initial electricity workflow used YUVA-EB [5], SIPL, and EMR photographs. A water-meter benchmark then used the Dryad word-wheel dataset to evaluate localization and transcription independently. The consolidated workflow added Russian water-meter photographs for detection and trained a shared detector for both utilities. Only records with a verified visible digit string qualified for reader training. A numeric consumption value alone can omit leading zeros.</p>
 <div class="scroll"><table>
 <thead>
 <tr>
 <th>Consolidated inventory</th>
-<th style="text-align: right;">Training</th>
-<th style="text-align: right;">Validation</th>
-<th style="text-align: right;">Test</th>
-<th style="text-align: right;">Total</th>
+<th align="right">Training</th>
+<th align="right">Validation</th>
+<th align="right">Test</th>
+<th align="right">Total</th>
 </tr>
 </thead>
-<tbody>
-<tr>
+<tbody><tr>
 <td>Full photographs with register boxes</td>
-<td style="text-align: right;">30,917</td>
-<td style="text-align: right;">3,568</td>
-<td style="text-align: right;">13,632</td>
-<td style="text-align: right;">48,117</td>
+<td align="right">30,917</td>
+<td align="right">3,568</td>
+<td align="right">13,632</td>
+<td align="right">48,117</td>
 </tr>
 <tr>
 <td>Transcribed register readings</td>
-<td style="text-align: right;">7,275</td>
-<td style="text-align: right;">887</td>
-<td style="text-align: right;">2,427</td>
-<td style="text-align: right;">10,589</td>
+<td align="right">7,275</td>
+<td align="right">887</td>
+<td align="right">2,427</td>
+<td align="right">10,589</td>
 </tr>
-</tbody>
-</table></div>
+</tbody></table></div>
 <p>The two inventories overlap where a crop can be linked to a photograph. Their totals therefore cannot be added to obtain a count of unique photographs. The test columns describe the available partitions. The consolidated results below use validation data.</p>
 <p>The preparation scripts converted Dryad segmentation masks into register boxes, checked image orientation and box geometry, and screened for duplicate pixels, conflicting annotations, and malformed labels. The Dryad workflow drew validation examples from the publisher’s training partition and retained the official test partition. The consolidated audit excluded known cross-split conflicts. For Russian photographs, the split used file fingerprints because physical meter identifiers were unavailable. The audit found no exact duplicate reader images between training and held-out partitions.</p>
 <p>To recover additional context around a register, the preparation scripts reproduced the publisher’s crop transformation and checked candidate matches against original image pixels. Geometric alignment recovered further matches. A wider crop qualified only when the photograph and transcription agreed on split membership and sufficient real pixels surrounded the display. During training, 1,780 readings alternated between tight and wider views. Each reading contributed one view per epoch.</p>
 <h3 id="dataset-examples">Dataset examples</h3>
 <p>The following examples illustrate the two training tasks. The selection emphasizes differences in display type, orientation, lighting, and image quality. The number shown from each source does not reflect its proportion in the training set.</p>
-<p><img src="images/detection-training.png" alt="Ten training photographs with yellow boxes marking the annotated registers, including LCDs and mechanical counters" /></p>
+<p><img src="images/detection-training.png" alt="Ten training photographs with yellow boxes marking the annotated registers, including LCDs and mechanical counters"></p>
 <p><em>Figure 1. Register detection. The upper row contains three YUVA-EB and two SIPL photographs [5, 7]. The lower row contains five Dryad photographs [3]. Each yellow rectangle shows the training annotation used to locate the display.</em></p>
-<p><img src="images/reader-training.png" alt="Ten training crops labeled 13057, 63248, 0020903, 0087013, 019746, 00054, 00341, 01135, 017077, and 001983" /></p>
+<p><img src="images/reader-training.png" alt="Ten training crops labeled 13057, 63248, 0020903, 0087013, 019746, 00054, 00341, 01135, 017077, and 001983"></p>
 <p><em>Figure 2. Digit recognition. Five YUVA-EB LCD crops appear above five Dryad mechanical register crops [3, 5]. Each label gives the target digit sequence. Leading zeros are retained, and decimal placement is handled separately.</em></p>
 <h3 id="system-architecture">System architecture</h3>
 <div class="scroll"><table>
@@ -117,8 +118,7 @@ code{font-family:Consolas,monospace}
 <th>Output</th>
 </tr>
 </thead>
-<tbody>
-<tr>
+<tbody><tr>
 <td>Register localization</td>
 <td>YOLO11n predicts a single class for the reading window [4].</td>
 <td>Register coordinates and confidence</td>
@@ -138,8 +138,7 @@ code{font-family:Consolas,monospace}
 <td>Present the image and prediction together for crop, digit, and decimal correction.</td>
 <td>User-confirmed reading, date, and utility</td>
 </tr>
-</tbody>
-</table></div>
+</tbody></table></div>
 <h3 id="training-configuration">Training configuration</h3>
 <p>The models trained separately on an NVIDIA GeForce GTX 1650 Ti with 4 GiB of memory. Both runs used random seed 173. Detector augmentation included small rotations, translations, scale changes, and color variation. Flips were disabled to preserve digit orientation.</p>
 <div class="scroll"><table>
@@ -150,8 +149,7 @@ code{font-family:Consolas,monospace}
 <th>PARSeq-Tiny</th>
 </tr>
 </thead>
-<tbody>
-<tr>
+<tbody><tr>
 <td>Initialization</td>
 <td>COCO-pretrained YOLO11n</td>
 <td>Pretrained PARSeq-Tiny</td>
@@ -191,8 +189,7 @@ code{font-family:Consolas,monospace}
 <td>Best detector validation fitness</td>
 <td>Epoch 7, highest overall validation exact match across crop views</td>
 </tr>
-</tbody>
-</table></div>
+</tbody></table></div>
 <p>The following condensed example shows the principal detector settings. The source archive includes the full training scripts, data checks, and validation code.</p>
 <pre><code class="language-python">YOLO(str(STOCK_YOLO)).train(
     data=str(data), epochs=20, imgsz=512, batch=4, nbs=16,
@@ -207,22 +204,20 @@ code{font-family:Consolas,monospace}
 <thead>
 <tr>
 <th>Detector</th>
-<th style="text-align: right;">Validation photographs</th>
-<th style="text-align: right;">mAP@0.50</th>
-<th style="text-align: right;">mAP@0.50–0.95</th>
-<th style="text-align: right;">Register coverage ≥95%</th>
+<th align="right">Validation photographs</th>
+<th align="right"><a href="mailto:mAP@0.50">mAP@0.50</a></th>
+<th align="right"><a href="mailto:mAP@0.50">mAP@0.50</a>–0.95</th>
+<th align="right">Register coverage ≥95%</th>
 </tr>
 </thead>
-<tbody>
-<tr>
+<tbody><tr>
 <td>Shared YOLO11n</td>
-<td style="text-align: right;">3,568</td>
-<td style="text-align: right;">99.49%</td>
-<td style="text-align: right;">78.92%</td>
-<td style="text-align: right;">3,248/3,568 (91.03%)</td>
+<td align="right">3,568</td>
+<td align="right">99.49%</td>
+<td align="right">78.92%</td>
+<td align="right">3,248/3,568 (91.03%)</td>
 </tr>
-</tbody>
-</table></div>
+</tbody></table></div>
 <p>The highest-scoring box reached IoU 0.50 in 3,551 of 3,568 photographs (99.52%). Of the 320 photographs below the 95% coverage threshold, 309 had a box that covered part of the register, four had a box with no overlap, and seven had no detection at the operating threshold.</p>
 <h3 id="effect-of-fine-tuning-on-recognition">Effect of fine-tuning on recognition</h3>
 <p>Both PARSeq-Tiny checkpoints received the same 887 tightly cropped validation images. Exact match requires the entire predicted string to equal the reference. Character error rate (CER) divides the total insertions, deletions, and substitutions by the number of reference characters.</p>
@@ -230,58 +225,54 @@ code{font-family:Consolas,monospace}
 <thead>
 <tr>
 <th>Reader</th>
-<th style="text-align: right;">Exact strings</th>
-<th style="text-align: right;">Exact match</th>
-<th style="text-align: right;">Character edits</th>
-<th style="text-align: right;">CER</th>
+<th align="right">Exact strings</th>
+<th align="right">Exact match</th>
+<th align="right">Character edits</th>
+<th align="right">CER</th>
 </tr>
 </thead>
-<tbody>
-<tr>
+<tbody><tr>
 <td>Pretrained PARSeq-Tiny</td>
-<td style="text-align: right;">381/887</td>
-<td style="text-align: right;">42.95%</td>
-<td style="text-align: right;">1,209/4,710</td>
-<td style="text-align: right;">25.67%</td>
+<td align="right">381/887</td>
+<td align="right">42.95%</td>
+<td align="right">1,209/4,710</td>
+<td align="right">25.67%</td>
 </tr>
 <tr>
 <td>Fine-tuned PARSeq-Tiny</td>
-<td style="text-align: right;">835/887</td>
-<td style="text-align: right;">94.14%</td>
-<td style="text-align: right;">61/4,710</td>
-<td style="text-align: right;">1.30%</td>
+<td align="right">835/887</td>
+<td align="right">94.14%</td>
+<td align="right">61/4,710</td>
+<td align="right">1.30%</td>
 </tr>
-</tbody>
-</table></div>
+</tbody></table></div>
 <p>Fine-tuning yielded 454 additional correct readings, an increase of 51.18 percentage points computed from the original counts. The validation set also informed checkpoint selection, so this comparison estimates performance during model development.</p>
-<p><img src="images/v4-training.png" alt="Training and validation box loss for YOLO11n and exact recognition on 887 tight validation crops across 16 PARSeq-Tiny epochs" /></p>
+<p><img src="images/v4-training.png" alt="Training and validation box loss for YOLO11n and exact recognition on 887 tight validation crops across 16 PARSeq-Tiny epochs"></p>
 <p><em>Figure 3. Detector box loss and reader exact match during training. The marker identifies the selected reader checkpoint.</em></p>
 <h3 id="held-out-evaluation-of-the-earlier-water-meter-models">Held-out evaluation of the earlier water-meter models</h3>
-<p>The Dryad-only experiment used 29,435 training photographs for detection and 7,748 training crops for recognition. On 13,391 held-out photographs, the water-specific YOLO11n achieved 99.50% mAP@0.50 and 84.24% mAP@0.50–0.95. The corresponding digit recognition experiment compared the pretrained and fine-tuned PP-OCRv5 models [6] on the same 2,400 held-out crops.</p>
+<p>The Dryad-only experiment used 29,435 training photographs for detection and 7,748 training crops for recognition. On 13,391 held-out photographs, the water-specific YOLO11n achieved 99.50% <a href="mailto:mAP@0.50">mAP@0.50</a> and 84.24% <a href="mailto:mAP@0.50">mAP@0.50</a>–0.95. The corresponding digit recognition experiment compared the pretrained and fine-tuned PP-OCRv5 models [6] on the same 2,400 held-out crops.</p>
 <div class="scroll"><table>
 <thead>
 <tr>
 <th>Dryad test reader</th>
-<th style="text-align: right;">Exact strings</th>
-<th style="text-align: right;">Exact match</th>
-<th style="text-align: right;">CER</th>
+<th align="right">Exact strings</th>
+<th align="right">Exact match</th>
+<th align="right">CER</th>
 </tr>
 </thead>
-<tbody>
-<tr>
+<tbody><tr>
 <td>Pretrained PP-OCRv5</td>
-<td style="text-align: right;">977/2,400</td>
-<td style="text-align: right;">40.71%</td>
-<td style="text-align: right;">32.20%</td>
+<td align="right">977/2,400</td>
+<td align="right">40.71%</td>
+<td align="right">32.20%</td>
 </tr>
 <tr>
 <td>Fine-tuned PP-OCRv5</td>
-<td style="text-align: right;">2,332/2,400</td>
-<td style="text-align: right;">97.17%</td>
-<td style="text-align: right;">0.64%</td>
+<td align="right">2,332/2,400</td>
+<td align="right">97.17%</td>
+<td align="right">0.64%</td>
 </tr>
-</tbody>
-</table></div>
+</tbody></table></div>
 <p>These test results apply to the earlier water-specific models. The different image populations and evaluation splits preclude a direct ranking against the consolidated models.</p>
 <h3 id="prediction-examples-by-stage">Prediction examples by stage</h3>
 <p><strong>Register detector.</strong> The solid yellow outline marks the reference register. The dashed cyan outline shows the highest-scoring YOLO11n prediction. Both photographs come from the EMR validation partition [8]. A detection meets the localization criterion when its IoU reaches 0.50.</p>
@@ -292,17 +283,15 @@ code{font-family:Consolas,monospace}
 <th>Incorrect localization</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td><img src="images/detector-correct.png" alt="The predicted and reference boxes closely align around the LCD" /></td>
-<td><img src="images/detector-incorrect.png" alt="The predicted box surrounds a lower number while the reference box marks the LCD above it" /></td>
+<tbody><tr>
+<td><img src="images/detector-correct.png" alt="The predicted and reference boxes closely align around the LCD"></td>
+<td><img src="images/detector-incorrect.png" alt="The predicted box surrounds a lower number while the reference box marks the LCD above it"></td>
 </tr>
 <tr>
 <td><strong>IoU 0.945</strong> · The two boxes nearly coincide around the display.</td>
 <td><strong>IoU 0.000</strong> · The detector selected a row of printed digits below the display.</td>
 </tr>
-</tbody>
-</table></div>
+</tbody></table></div>
 <p><strong>Digit reader.</strong> PARSeq-Tiny received labeled validation crops from Dryad [3]. Using the reference crops isolates transcription from errors in the detector’s choice of region.</p>
 <div class="scroll"><table>
 <thead>
@@ -311,10 +300,9 @@ code{font-family:Consolas,monospace}
 <th>Incorrect transcription</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td><img src="images/reader-correct.png" alt="Six-wheel register correctly read as 004909" /></td>
-<td><img src="images/reader-incorrect.png" alt="Six-wheel register labeled 000728 and transcribed as 000726" /></td>
+<tbody><tr>
+<td><img src="images/reader-correct.png" alt="Six-wheel register correctly read as 004909"></td>
+<td><img src="images/reader-incorrect.png" alt="Six-wheel register labeled 000728 and transcribed as 000726"></td>
 </tr>
 <tr>
 <td>Reference <strong>004909</strong> · Predicted <strong>004909</strong></td>
@@ -324,17 +312,22 @@ code{font-family:Consolas,monospace}
 <td>The reader preserved both leading zeros and matched all six digits.</td>
 <td>The reader transcribed the final 8 as 6. One substitution makes the complete reading incorrect.</td>
 </tr>
-</tbody>
-</table></div>
+</tbody></table></div>
 <h2 id="demonstration">Demonstration</h2>
+<p><a href="https://youtu.be/-qBJC8Y9eIY">Presentation</a> · <a href="https://drive.google.com/file/d/1h_2l14wyUIWYjv5zQ6mQe8RD_snCRgWE/view?usp=sharing">Slides</a></p>
+<h3 id="computer-vision-demo">Computer vision demo</h3>
+<iframe class="demo-video" src="https://www.youtube-nocookie.com/embed/grwy84yJbNY" title="Watt’s the Meter? project demonstration" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<p><a href="https://youtu.be/grwy84yJbNY">Watch the Watt’s the Meter? demo on YouTube</a>.</p>
+<p>For the computer vision walkthrough, focus on the scan and review portion. Watch the detector locate the register, then compare the cropped display with the digits produced by the reader. The recording continues through the bill forecast.</p>
+<p>Follow the model workflow in the <a href="https://github.com/gabnash05/nasayao-csc173-repository/blob/main/final-project/watts-the-meter/src/v4/1-data-preparation/v4-03.ipynb">wider-crop preparation notebook</a>, <a href="https://github.com/gabnash05/nasayao-csc173-repository/blob/main/final-project/watts-the-meter/src/v4/3-training/v4-07.ipynb">detector training notebook</a>, <a href="https://github.com/gabnash05/nasayao-csc173-repository/blob/main/final-project/watts-the-meter/src/v4/3-training/v4-08.ipynb">reader training notebook</a>, and <a href="https://github.com/gabnash05/nasayao-csc173-repository/blob/main/final-project/watts-the-meter/src/v4/4-validation/v4-09.ipynb">v4 validation notebook</a>. The <a href="https://github.com/gabnash05/nasayao-csc173-repository/blob/main/final-project/watts-the-meter/src/validation/review-comparison.ipynb">cross-version comparison notebook</a> shows the full-photo results for all 25 model pairs.</p>
 <h3 id="review-a-reading">Review a reading</h3>
 <p>On <strong>Scan</strong>, choose the utility and upload a photograph. The <strong>Review reading</strong> screen displays the detected register beneath the predicted digits. The user can adjust the crop, repeat recognition, correct individual digits, and set the decimal point before saving the dated reading.</p>
-<p><img src="images/review-ui.png" alt="Watt’s the Meter review screen showing the six predicted digits 004909, the detected register crop, and controls for correcting and saving the reading" /></p>
+<p><img src="images/review-ui.png" alt="Watt’s the Meter review screen showing the six predicted digits 004909, the detected register crop, and controls for correcting and saving the reading"></p>
 <p><em>Figure 4. The application transcribed the full Dryad photograph as 004909. The displayed confidence is a model score. The user verifies the digits against the crop before saving.</em></p>
 <p>To reproduce this screen, enable <strong>Dev mode</strong> in <strong>Settings</strong>. Open <strong>Test photos</strong> on the Scan screen, select <code>train9692</code>, and choose <strong>Read test photo</strong>. The filename follows the publisher’s original training archive. The project assigned this photograph to validation.</p>
 <h3 id="forecast-a-bill">Forecast a bill</h3>
 <p>The <strong>Bill forecast</strong> screen uses dated readings for the selected household and utility. This demonstration uses nine simulated monthly electricity readings from April through December 2026. The cumulative register increased from 13,264 to 14,948 kWh over 244 days. The application divided the 1,684 kWh increase by the elapsed days and projected that daily average over the next 31-day billing cycle.</p>
-<p><img src="images/forecast-ui.png" alt="Bill forecast for a simulated household with nine dated electricity readings, a usage graph, and a projected charge of ₱2,460.43" /></p>
+<p><img src="images/forecast-ui.png" alt="Bill forecast for a simulated household with nine dated electricity readings, a usage graph, and a projected charge of ₱2,460.43"></p>
 <p><em>Figure 5. Simulated electricity history and application-generated forecast for December 20, 2026 through January 20, 2027. At an illustrative rate of ₱11.50 per kWh, the application projects 213.95 kWh and a charge of ₱2,460.43. It calculates the charge before rounding the displayed consumption.</em></p>
 <h2 id="discussion">Discussion</h2>
 <p>A box can overlap the register enough to count as a correct detection while still excluding part of the display. In 304 of the 3,551 photographs that met the IoU threshold, the predicted box covered less than 95% of the annotated register. A narrow crop can truncate the first or last digit. The review screen therefore lets users expand the crop and repeat recognition on the original pixels. A controlled comparison of predicted boxes with and without a small margin could establish whether the additional context improves exact recognition or introduces distracting text.</p>
@@ -345,6 +338,7 @@ code{font-family:Consolas,monospace}
 <p>Fine-tuning improved complete digit recognition on both the consolidated validation crops and the separate Dryad test crops. The shared detector met the localization threshold in 99.52% of validation photographs, while 91.03% met the register coverage criterion. The application addresses this limitation by allowing users to correct the crop and verify the reading. A subsequent study should evaluate the complete pipeline on linked photographs from distinct meters and report separate results for LCDs and mechanical counters.</p>
 <h2 id="installation-and-model-weights">Installation and model weights</h2>
 <p>The release pairs the shared YOLO11n detector with the best-overall PARSeq-Tiny reader. Both utilities use the shared detector. The static project page hosts the report and downloads. The Python application runs locally.</p>
+<p>For the downloadable v4 release, use the source archive and weights together. For the latest coursework code and notebooks, use the <a href="https://github.com/gabnash05/nasayao-csc173-repository/blob/main/final-project/watts-the-meter/README.md">application source tree</a>.</p>
 <p>Download the <a href="https://github.com/gabnash05/nasayao-csc173-repository/releases/download/watts-v4/watts-source.zip">source archive</a>, <a href="https://github.com/gabnash05/nasayao-csc173-repository/releases/download/watts-v4/watts-v4-weights.zip">v4 model weights</a>, and <a href="https://github.com/gabnash05/nasayao-csc173-repository/releases/download/watts-v4/SHA256SUMS.txt">SHA-256 checksums</a> into one folder. Install <a href="https://docs.astral.sh/uv/">uv</a> and run the commands for your platform from that folder. The archives share a directory structure. Extract both into the same new folder so the application can locate its models.</p>
 <h3 id="linux-and-macos">Linux and macOS</h3>
 <p>The Bash scripts target Linux and Apple silicon Macs. They use Python 3.12 and CPU inference. The source archive includes the compiled interface. Building the interface from source requires Node.js 22.12 or later and npm.</p>
@@ -373,9 +367,9 @@ Expand-Archive watts-v4-weights.zip -DestinationPath watts
 Set-Location watts
 uv sync --locked
 uv venv --python 3.12 .local-data/training/detector-env
-$det = '.local-data/training/detector-env/Scripts/python.exe'
+$det = &#39;.local-data/training/detector-env/Scripts/python.exe&#39;
 uv pip install --python $det --index-url https://download.pytorch.org/whl/cpu torch==2.7.1 torchvision==0.22.1
-uv pip install --python $det torch==2.7.1 torchvision==0.22.1 ultralytics==8.3.200 'timm&gt;=1.0.15,&lt;1.1'
+uv pip install --python $det torch==2.7.1 torchvision==0.22.1 ultralytics==8.3.200 &#39;timm&gt;=1.0.15,&lt;1.1&#39;
 .\showcase\start.ps1
 </code></pre>
 <h3 id="running-the-application">Running the application</h3>
@@ -393,5 +387,4 @@ uv pip install --python $det torch==2.7.1 torchvision==0.22.1 ultralytics==8.3.2
 </ol>
 <h2 id="github-pages">GitHub Pages</h2>
 <p><a href="https://gabnash05.github.io/nasayao-csc173-repository/final-project/">Live project page</a> · <a href="https://github.com/gabnash05/nasayao-csc173-repository/tree/main/final-project">Coursework repository</a></p>
-
 </main></body></html>
