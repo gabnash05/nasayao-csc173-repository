@@ -6,11 +6,11 @@ Mindanao State University – Iligan Institute of Technology
 
 Kim Gabriel Nasayao · 2023-0002 · December 2026
 
-[Presentation](https://youtu.be/-qBJC8Y9eIY) · [Slides](https://drive.google.com/file/d/1h_2l14wyUIWYjv5zQ6mQe8RD_snCRgWE/view?usp=sharing) · [Demo](https://youtu.be/grwy84yJbNY)
+[Presentation](https://youtu.be/-qBJC8Y9eIY) · [Slides](https://drive.google.com/file/d/1h_2l14wyUIWYjv5zQ6mQe8RD_snCRgWE/view?usp=sharing) · [Project demo](#demonstration)
 
-[Download trained weights](https://github.com/gabnash05/nasayao-csc173-repository/releases/download/watts-v4/watts-v4-weights.zip) · [Download matching source](https://github.com/gabnash05/nasayao-csc173-repository/releases/download/watts-v4/watts-source.zip) · [Verify downloads](https://github.com/gabnash05/nasayao-csc173-repository/releases/download/watts-v4/SHA256SUMS.txt) · [Project repository](https://github.com/gabnash05/watts-the-meter)
+[Download trained weights](https://github.com/gabnash05/nasayao-csc173-repository/releases/download/watts-v4/watts-v4-weights.zip) · [Download v4 release bundle](https://github.com/gabnash05/nasayao-csc173-repository/releases/download/watts-v4/watts-source.zip) · [Verify downloads](https://github.com/gabnash05/nasayao-csc173-repository/releases/download/watts-v4/SHA256SUMS.txt) · [Project repository](https://github.com/gabnash05/watts-the-meter)
 
-[Application source](watts-the-meter/README.md) · [Training notebooks](watts-the-meter/src/README.md) · [Model comparison](watts-the-meter/src/validation/review-comparison.ipynb)
+[Current application source](watts-the-meter/README.md) · [Training notebook guide](watts-the-meter/src/README.md) · [Model comparison notebook](watts-the-meter/src/validation/review-comparison.ipynb)
 
 ## Abstract
 
@@ -169,9 +169,13 @@ These test results apply to the earlier water-specific models. The different ima
 
 [Presentation](https://youtu.be/-qBJC8Y9eIY) · [Slides](https://drive.google.com/file/d/1h_2l14wyUIWYjv5zQ6mQe8RD_snCRgWE/view?usp=sharing)
 
-[Watch the project demonstration on YouTube](https://youtu.be/grwy84yJbNY).
+### Computer vision demo
 
-The full demo shows the complete flow of the app, from scanning a meter to reviewing a reading and viewing the bill forecast.
+[Watch the Watt’s the Meter? demo on YouTube](https://youtu.be/grwy84yJbNY).
+
+For the computer vision walkthrough, focus on the scan and review portion. Watch the detector locate the register, then compare the cropped display with the digits produced by the reader. The recording continues through the bill forecast.
+
+Follow the model workflow in the [wider-crop preparation notebook](watts-the-meter/src/v4/1-data-preparation/v4-03.ipynb), [detector training notebook](watts-the-meter/src/v4/3-training/v4-07.ipynb), [reader training notebook](watts-the-meter/src/v4/3-training/v4-08.ipynb), and [v4 validation notebook](watts-the-meter/src/v4/4-validation/v4-09.ipynb). The [cross-version comparison notebook](watts-the-meter/src/validation/review-comparison.ipynb) shows the full-photo results for all 25 model pairs.
 
 ### Review a reading
 
@@ -208,6 +212,8 @@ Fine-tuning improved complete digit recognition on both the consolidated validat
 ## Installation and model weights
 
 The release pairs the shared YOLO11n detector with the best-overall PARSeq-Tiny reader. Both utilities use the shared detector. The static project page hosts the report and downloads. The Python application runs locally.
+
+For the downloadable v4 release, use the source archive and weights together. For the latest coursework code and notebooks, use the [application source tree](watts-the-meter/README.md).
 
 Download the [source archive](https://github.com/gabnash05/nasayao-csc173-repository/releases/download/watts-v4/watts-source.zip), [v4 model weights](https://github.com/gabnash05/nasayao-csc173-repository/releases/download/watts-v4/watts-v4-weights.zip), and [SHA-256 checksums](https://github.com/gabnash05/nasayao-csc173-repository/releases/download/watts-v4/SHA256SUMS.txt) into one folder. Install [uv](https://docs.astral.sh/uv/) and run the commands for your platform from that folder. The archives share a directory structure. Extract both into the same new folder so the application can locate its models.
 
