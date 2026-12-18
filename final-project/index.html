@@ -42,6 +42,7 @@ code{font-family:Consolas,monospace}
 <p><strong>CSC173 Intelligent Systems Final Project</strong></p>
 <p>Mindanao State University – Iligan Institute of Technology</p>
 <p>Kim Gabriel Nasayao · 2023-0002 · December 2026</p>
+<p>First Semester, AY 2026–2027</p>
 <p><a href="https://youtu.be/-qBJC8Y9eIY">Presentation</a> · <a href="https://drive.google.com/file/d/1h_2l14wyUIWYjv5zQ6mQe8RD_snCRgWE/view?usp=sharing">Slides</a> · <a href="#demonstration">Project demo</a></p>
 <p><a href="https://github.com/gabnash05/nasayao-csc173-repository/releases/download/watts-v4/watts-v4-weights.zip">Download trained weights</a> · <a href="https://github.com/gabnash05/nasayao-csc173-repository/releases/download/watts-v4/watts-source.zip">Download v4 release bundle</a> · <a href="https://github.com/gabnash05/nasayao-csc173-repository/releases/download/watts-v4/SHA256SUMS.txt">Verify downloads</a> · <a href="https://github.com/gabnash05/watts-the-meter">Project repository</a></p>
 <p><a href="https://github.com/gabnash05/nasayao-csc173-repository/blob/main/final-project/watts-the-meter/README.md">Current application source</a> · <a href="https://github.com/gabnash05/nasayao-csc173-repository/blob/main/final-project/watts-the-meter/src/README.md">Training notebook guide</a> · <a href="https://github.com/gabnash05/nasayao-csc173-repository/blob/main/final-project/watts-the-meter/src/validation/review-comparison.ipynb">Model comparison notebook</a></p>
@@ -56,6 +57,7 @@ code{font-family:Consolas,monospace}
 <li><a href="#demonstration">Demonstration</a></li>
 <li><a href="#discussion">Discussion</a></li>
 <li><a href="#ethical-considerations">Ethical considerations</a></li>
+<li><a href="#ai-use-declaration">AI-use declaration</a></li>
 <li><a href="#conclusion">Conclusion</a></li>
 <li><a href="#installation-and-model-weights">Installation and model weights</a></li>
 <li><a href="#references">References</a></li>
@@ -334,6 +336,8 @@ code{font-family:Consolas,monospace}
 <p>The difference between character error rate and exact match also matters for consumption tracking. The fine-tuned reader made 61 character edits across 4,710 reference characters, yet 52 of the 887 readings contained at least one error. A mistake in the most significant digit can change the estimated consumption much more than a mistake in the last digit. Reporting absolute reading error alongside exact match would quantify this effect when decimal positions are known.</p>
 <h2 id="ethical-considerations">Ethical considerations</h2>
 <p>A meter photograph can expose account identifiers and details about a residence. The application processes photographs on the host computer and stores confirmed readings in the browser. The two demonstration photographs come from the published Dryad dataset [3]. Users should obtain permission before recording a meter and check the reading before using it for cost estimates. Actual bills can include fixed charges, taxes, and tiered rates that a single unit rate cannot represent.</p>
+<h2 id="ai-use-declaration">AI-use declaration</h2>
+<p>I used ChatGPT/Codex to help write application and notebook code and draft the report and presentation.</p>
 <h2 id="conclusion">Conclusion</h2>
 <p>Fine-tuning improved complete digit recognition on both the consolidated validation crops and the separate Dryad test crops. The shared detector met the localization threshold in 99.52% of validation photographs, while 91.03% met the register coverage criterion. The application addresses this limitation by allowing users to correct the crop and verify the reading. A subsequent study should evaluate the complete pipeline on linked photographs from distinct meters and report separate results for LCDs and mechanical counters.</p>
 <h2 id="installation-and-model-weights">Installation and model weights</h2>

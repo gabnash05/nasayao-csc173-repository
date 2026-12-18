@@ -6,6 +6,8 @@ Mindanao State University – Iligan Institute of Technology
 
 Kim Gabriel Nasayao · 2023-0002 · December 2026
 
+First Semester, AY 2026–2027
+
 [Presentation](https://youtu.be/-qBJC8Y9eIY) · [Slides](https://drive.google.com/file/d/1h_2l14wyUIWYjv5zQ6mQe8RD_snCRgWE/view?usp=sharing) · [Project demo](#demonstration)
 
 [Download trained weights](https://github.com/gabnash05/nasayao-csc173-repository/releases/download/watts-v4/watts-v4-weights.zip) · [Download v4 release bundle](https://github.com/gabnash05/nasayao-csc173-repository/releases/download/watts-v4/watts-source.zip) · [Verify downloads](https://github.com/gabnash05/nasayao-csc173-repository/releases/download/watts-v4/SHA256SUMS.txt) · [Project repository](https://github.com/gabnash05/watts-the-meter)
@@ -25,6 +27,7 @@ A utility meter photograph often contains several numbers, including a serial nu
 - [Demonstration](#demonstration)
 - [Discussion](#discussion)
 - [Ethical considerations](#ethical-considerations)
+- [AI-use declaration](#ai-use-declaration)
 - [Conclusion](#conclusion)
 - [Installation and model weights](#installation-and-model-weights)
 - [References](#references)
@@ -204,6 +207,10 @@ The difference between character error rate and exact match also matters for con
 ## Ethical considerations
 
 A meter photograph can expose account identifiers and details about a residence. The application processes photographs on the host computer and stores confirmed readings in the browser. The two demonstration photographs come from the published Dryad dataset [3]. Users should obtain permission before recording a meter and check the reading before using it for cost estimates. Actual bills can include fixed charges, taxes, and tiered rates that a single unit rate cannot represent.
+
+## AI-use declaration
+
+I used ChatGPT/Codex to help write application and notebook code and draft the report and presentation.
 
 ## Conclusion
 
