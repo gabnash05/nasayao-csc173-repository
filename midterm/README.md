@@ -6,6 +6,8 @@ A multiplayer drawing game for CSC173, inspired by skribbl.io. Players race to r
 
 **[Open the presentation](presentation/More-Than-Meets-the-AI.html)** · [Presentation notes and sources](presentation/README.md) · [Play the game](https://mtmai.yashindo.syn-forge.com/)
 
+Coursework documentation: [presentation and PDF](presentation/presentation-link.md) · [contributions](roles-and-contributions.md) · [results](results.md) · [ethics and limitations](ethics-and-limitations.md) · [datasets](data/README.md) · [individual reflection](Nasayao_Kim_Gabriel_Midterm_Reflection.md).
+
 | Guesser | Referee |
 | --- | --- |
 | Learns to classify sketches across 345 Quick, Draw! categories. | Estimates evidence of text and numbers in ATYPICT sketches. |

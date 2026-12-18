@@ -1,0 +1,7 @@
+# This project has separate Python and Node.js components, not one shared
+# Python environment. This file is an index; pip install -r requirements.txt
+# alone does not install or run the project.
+# Guesser data: models/guesser/data/README.md (pyproject.toml and uv.lock)
+# Guesser evaluation: models/guesser/evaluation/README.md (uv.lock)
+# Referee components: models/referee/README.md (component environments)
+# Web and API: apps/web/README.md and apps/api/README.md (npm lockfiles)
